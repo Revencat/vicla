@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#101114" />
+    <meta name="color-scheme" content="light dark" />
+
+    <title>Avisa de suciedad en tu calle · VELIA (demo)</title>
+    <meta
+      name="description"
+      content="App de demostración de VELIA: canal ciudadano para avisar de suciedad en una calle y panel municipal de supervisión de flota. Prototipo con datos guardados solo en tu navegador."
+    />
+    <meta name="robots" content="noindex, follow" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
+
+    <!-- Tema claro/oscuro: se aplica antes del primer pintado para evitar parpadeos -->
+    <script>
+      (function () {
+        try {
+          var stored = localStorage.getItem('velia-theme')
+          var dark = stored ? stored === 'dark' : window.matchMedia('(prefers-color-scheme: dark)').matches
+          var root = document.documentElement
+          if (dark) root.classList.add('dark')
+          root.style.colorScheme = dark ? 'dark' : 'light'
+        } catch (e) {}
+      })()
+    </script>
+    <style>
+      html {
+        background: #ffffff;
+      }
+      html.dark {
+        background: #13161c;
+      }
+    </style>
+  </head>
+  <body>
+    <div id="app-root"></div>
+    <script type="module" src="/src/app/main.jsx"></script>
+  </body>
+</html>
