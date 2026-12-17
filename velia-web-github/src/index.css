@@ -1,0 +1,294 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ------------------------------------------------------------------
+   Tipografías autohospedadas (sin peticiones a terceros)
+------------------------------------------------------------------- */
+@font-face {
+  font-family: 'Satoshi';
+  src: url('/fonts/satoshi-400.woff2') format('woff2');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Satoshi';
+  src: url('/fonts/satoshi-500.woff2') format('woff2');
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Satoshi';
+  src: url('/fonts/satoshi-700.woff2') format('woff2');
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Satoshi';
+  src: url('/fonts/satoshi-900.woff2') format('woff2');
+  font-weight: 900;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'IBM Plex Mono';
+  src: url('/fonts/plex-mono-400.woff2') format('woff2');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'IBM Plex Mono';
+  src: url('/fonts/plex-mono-500.woff2') format('woff2');
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* ------------------------------------------------------------------
+   Tokens de tema (modo claro / modo oscuro)
+   Los colores de Tailwind (ink, graphite, mist, surface, panel) leen
+   estas variables, de modo que toda la web cambia con la clase .dark.
+------------------------------------------------------------------- */
+:root {
+  color-scheme: light;
+  --c-ink: 16 17 20;
+  --c-graphite: 41 45 50;
+  --c-mist: 243 244 245;
+  --c-surface: 255 255 255;
+  --c-panel: 16 17 20;
+  --c-velia-600: 30 79 216;
+  --c-velia-700: 24 62 173;
+  --c-scroll-thumb: 201 204 209;
+  --c-scroll-thumb-hover: 154 160 167;
+}
+
+.dark {
+  color-scheme: dark;
+  --c-ink: 237 241 245;
+  --c-graphite: 188 197 207;
+  --c-mist: 14 17 22;
+  --c-surface: 19 22 28;
+  --c-panel: 8 10 14;
+  --c-velia-600: 110 168 255;
+  --c-velia-700: 156 196 255;
+  --c-scroll-thumb: 46 52 61;
+  --c-scroll-thumb-hover: 74 83 95;
+}
+
+/* ------------------------------------------------------------------
+   Base
+------------------------------------------------------------------- */
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+    background: rgb(var(--c-surface));
+  }
+
+  body {
+    @apply bg-surface font-sans text-ink antialiased;
+    text-rendering: optimizeLegibility;
+    font-feature-settings: 'ss01', 'cv01';
+    overflow-x: hidden;
+    transition: background-color 0.35s ease, color 0.35s ease;
+  }
+
+  ::selection {
+    background: #2b6bff;
+    color: #ffffff;
+  }
+
+  :focus-visible {
+    outline: 2px solid #2b6bff;
+    outline-offset: 3px;
+    border-radius: 2px;
+  }
+
+  [id] {
+    scroll-margin-top: 84px;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  /* Barra de desplazamiento discreta (se adapta al tema) */
+  @supports selector(::-webkit-scrollbar) {
+    ::-webkit-scrollbar {
+      width: 10px;
+      height: 10px;
+    }
+    ::-webkit-scrollbar-track {
+      background: transparent;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: rgb(var(--c-scroll-thumb));
+      border-radius: 999px;
+      border: 3px solid rgb(var(--c-surface));
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: rgb(var(--c-scroll-thumb-hover));
+    }
+  }
+}
+
+/* ------------------------------------------------------------------
+   Componentes reutilizables
+------------------------------------------------------------------- */
+@layer components {
+  .container-x {
+    @apply mx-auto w-full max-w-shell px-5 sm:px-8 lg:px-12;
+  }
+
+  .eyebrow {
+    @apply inline-flex items-center gap-2.5 font-mono text-[11px] font-medium uppercase tracking-[0.22em] sm:text-xs;
+  }
+
+  .eyebrow-dot {
+    @apply inline-block h-1.5 w-1.5 rounded-full bg-velia;
+  }
+
+  .h-display {
+    @apply font-sans font-bold leading-[0.98] tracking-[-0.04em];
+  }
+
+  .h-section {
+    @apply font-sans text-[clamp(2rem,4.4vw,3.75rem)] font-bold leading-[1.02] tracking-[-0.04em];
+  }
+
+  .btn {
+    @apply relative inline-flex select-none items-center justify-center gap-2.5 overflow-hidden whitespace-nowrap rounded-full px-6 py-3.5 text-[15px] font-medium leading-none transition-all duration-300 ease-smooth;
+  }
+
+  .btn-primary {
+    @apply btn bg-velia text-white shadow-[0_10px_30px_-10px_rgba(43,107,255,0.7)] hover:bg-velia-800 hover:shadow-[0_16px_40px_-12px_rgba(43,107,255,0.8)] active:scale-[0.98];
+  }
+
+  .btn-dark {
+    @apply btn bg-panel text-white hover:bg-panel/85 active:scale-[0.98];
+  }
+
+  .btn-light {
+    @apply btn bg-surface text-ink hover:bg-mist active:scale-[0.98];
+  }
+
+  .btn-outline-dark {
+    @apply btn border border-ink/15 bg-transparent text-ink hover:border-ink/40 hover:bg-ink/[0.04] active:scale-[0.98];
+  }
+
+  .btn-outline-light {
+    @apply btn border border-white/25 bg-white/[0.04] text-white backdrop-blur-md hover:border-white/60 hover:bg-white/[0.1] active:scale-[0.98];
+  }
+
+  .card-surface {
+    @apply rounded-[28px] border border-ink/[0.07] bg-surface;
+  }
+
+  .field-label {
+    @apply mb-2 block font-mono text-[11px] uppercase tracking-[0.18em] text-graphite/70;
+  }
+
+  /* Los campos usan 16 px en móvil para evitar el zoom automático de iOS al enfocar. */
+  .field-input {
+    @apply w-full rounded-2xl border border-ink/10 bg-mist/60 px-4 py-3.5 text-[16px] text-ink placeholder:text-graphite/40 transition-all duration-200 focus:border-velia focus:bg-surface focus:outline-none focus:ring-4 focus:ring-velia/15 sm:text-[15px];
+  }
+}
+
+/* ------------------------------------------------------------------
+   Utilidades
+------------------------------------------------------------------- */
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+
+  .grain::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    opacity: 0.06;
+    mix-blend-mode: overlay;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 220 220' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+
+  .mask-fade-b {
+    -webkit-mask-image: linear-gradient(to bottom, black 55%, transparent 100%);
+    mask-image: linear-gradient(to bottom, black 55%, transparent 100%);
+  }
+
+  .mask-fade-edges {
+    -webkit-mask-image: linear-gradient(to right, transparent, black 8%, black 92%, transparent);
+    mask-image: linear-gradient(to right, transparent, black 8%, black 92%, transparent);
+  }
+
+  .bg-dot-grid {
+    background-image: radial-gradient(rgb(var(--c-ink) / 0.16) 1px, transparent 1px);
+    background-size: 22px 22px;
+  }
+
+  .bg-dot-grid-light {
+    background-image: radial-gradient(rgba(255, 255, 255, 0.12) 1px, transparent 1px);
+    background-size: 22px 22px;
+  }
+
+  /* Rejilla técnica (líneas finas). Usa el token ink: se invierte en modo oscuro. */
+  .bg-blueprint {
+    background-image:
+      linear-gradient(to right, rgb(var(--c-ink) / 0.055) 1px, transparent 1px),
+      linear-gradient(to bottom, rgb(var(--c-ink) / 0.055) 1px, transparent 1px);
+    background-size: 64px 64px;
+  }
+
+  .bg-blueprint-light {
+    background-image:
+      linear-gradient(to right, rgba(255, 255, 255, 0.055) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(255, 255, 255, 0.055) 1px, transparent 1px);
+    background-size: 64px 64px;
+  }
+
+  /* Trazo de números decorativos (se adapta al tema) */
+  .text-stroke-soft {
+    -webkit-text-stroke: 1.5px rgb(var(--c-ink) / 0.22);
+  }
+
+  /* Halo radial suave reutilizable */
+  .halo-velia {
+    background: radial-gradient(closest-side, rgba(43, 107, 255, 0.28), rgba(43, 107, 255, 0));
+  }
+
+  .no-scrollbar {
+    scrollbar-width: none;
+  }
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+/* ------------------------------------------------------------------
+   Accesibilidad: movimiento reducido
+------------------------------------------------------------------- */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
