@@ -44,7 +44,7 @@ export default function App() {
     root.classList.toggle('dark', dark)
     root.style.colorScheme = dark ? 'dark' : 'light'
     const meta = document.querySelector('meta[name="theme-color"]')
-    if (meta) meta.setAttribute('content', dark ? '#13161c' : '#101114')
+    if (meta) meta.setAttribute('content', dark ? '#000000' : '#ffffff')
   }, [theme])
 
   useEffect(() => {
@@ -118,7 +118,7 @@ export default function App() {
       </a>
 
       {/* Cabecera de la app */}
-      <header className="sticky top-0 z-40 border-b border-ink/[0.07] bg-surface/85 backdrop-blur-xl backdrop-saturate-150">
+      <header className="sticky top-0 z-40 border-b border-ink/[0.07] bg-surface/95">
         <div className="mx-auto flex h-16 w-full max-w-[1400px] items-center justify-between gap-3 px-4 sm:px-6 lg:px-8">
           <a
             href="/"

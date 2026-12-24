@@ -1,5 +1,5 @@
 import { useId } from 'react'
-import { motion, useReducedMotion } from 'framer-motion'
+import { m, useReducedMotion } from 'framer-motion'
 import Sweeper from '../Sweeper.jsx'
 
 /**
@@ -27,7 +27,7 @@ export default function CityPanorama({ className = '' }) {
 
   return (
     <div
-      className={`relative isolate overflow-hidden rounded-[28px] bg-[#070A0E] sm:aspect-[21/9] sm:rounded-[36px] ${className}`}
+      className={`relative isolate overflow-hidden rounded-[32px] bg-[#070A0E] sm:aspect-[21/9] ${className}`}
       role="img"
       aria-label="Ilustración de una barredora municipal autónoma VELIA trabajando al amanecer en una avenida urbana moderna"
     >
@@ -39,7 +39,7 @@ export default function CityPanorama({ className = '' }) {
           <linearGradient id={`${p}-sky`} x1="0" y1="0" x2="0" y2="1">
             <stop offset="0%" stopColor="#081019" />
             <stop offset="42%" stopColor="#0F2230" />
-            <stop offset="66%" stopColor="#1C3B3E" />
+            <stop offset="66%" stopColor="#17304B" />
             <stop offset="70%" stopColor="#0B1218" />
             <stop offset="100%" stopColor="#07090C" />
           </linearGradient>
@@ -140,7 +140,7 @@ export default function CityPanorama({ className = '' }) {
         <rect y="438" width="1600" height="2" fill="rgba(168,204,255,0.22)" />
 
         {/* Línea de carril y reflejos */}
-        <g stroke="#E9F5EE" strokeWidth="5" strokeLinecap="round" opacity="0.55">
+        <g stroke="#E6F0FF" strokeWidth="5" strokeLinecap="round" opacity="0.55">
           {Array.from({ length: 11 }).map((_, i) => (
             <line key={i} x1={-60 + i * 170} y1="556" x2={10 + i * 170} y2="556" />
           ))}
@@ -157,23 +157,23 @@ export default function CityPanorama({ className = '' }) {
       {/* Vehículo con flotación muy sutil (posición en un contenedor estático
           para que la animación vertical no anule el centrado horizontal) */}
       <div className="absolute bottom-[6%] left-[8%] right-[8%] sm:bottom-[4%] sm:left-[6%] sm:right-auto sm:w-[48%] lg:w-[44%]">
-        <motion.div
+        <m.div
           className="relative"
           animate={reduce ? undefined : { y: [0, -5, 0] }}
           transition={{ duration: 7, repeat: Infinity, ease: 'easeInOut' }}
         >
-          <div className="absolute inset-x-[12%] bottom-[1%] h-[9%] rounded-[100%] bg-black/70 blur-xl" aria-hidden="true" />
-          <Sweeper variant="autonomous" className="relative h-auto w-full drop-shadow-[0_30px_40px_rgba(0,0,0,0.55)]" />
-        </motion.div>
+          <div className="absolute inset-x-[12%] bottom-[1%] h-[9%] rounded-[100%] bg-[radial-gradient(closest-side,rgba(0,0,0,0.72),rgba(0,0,0,0.28)_55%,transparent)]" aria-hidden="true" />
+          <Sweeper variant="autonomous" className="relative block h-auto w-full" />
+        </m.div>
       </div>
 
       {/* Etiquetas de la escena */}
       <div className="pointer-events-none absolute inset-x-4 top-4 flex items-start justify-between sm:inset-x-7 sm:top-6">
-        <span className="inline-flex items-center gap-2 rounded-full border border-white/10 bg-black/35 px-3.5 py-1.5 font-mono text-[10px] uppercase tracking-[0.18em] text-white/70 backdrop-blur-md">
+        <span className="inline-flex items-center gap-2 rounded-full bg-black/50 px-3.5 py-1.5 text-[13px] text-white/75">
           <span className="h-1.5 w-1.5 rounded-full bg-velia" aria-hidden="true" />
           Horizonte VELIA
         </span>
-        <span className="hidden rounded-full border border-white/10 bg-black/35 px-3.5 py-1.5 font-mono text-[10px] uppercase tracking-[0.18em] text-white/55 backdrop-blur-md sm:inline-flex">
+        <span className="hidden rounded-full bg-black/50 px-3.5 py-1.5 text-[13px] text-white/60 sm:inline-flex">
           Ilustración · Escena conceptual
         </span>
       </div>
@@ -191,7 +191,7 @@ export default function CityPanorama({ className = '' }) {
           <p className="max-w-md text-[15px] font-medium leading-snug text-white sm:text-lg">
             Recorridos autónomos. Supervisión humana. Ciudades más limpias.
           </p>
-          <span className="hidden font-mono text-[10px] uppercase tracking-[0.2em] text-white/40 sm:block">
+          <span className="hidden text-[13px] text-white/40 sm:block">
             Servicio supervisado · Entorno autorizado
           </span>
         </div>

@@ -1,7 +1,8 @@
 import { useCallback, useState } from 'react'
 import { ArrowUp, ArrowUpRight, Mail, MapPin, Phone } from 'lucide-react'
-import { VeliaLogo, VeliaMark } from '../Logo.jsx'
+import { VeliaLogo } from '../Logo.jsx'
 import LegalModal from '../ui/LegalModal.jsx'
+import Contours from '../ui/Contours.jsx'
 import { navItems } from '../../data/content.js'
 import { contactFields, site, socialNetworks } from '../../config/site.js'
 import { legalDocuments } from '../../config/legal.js'
@@ -23,36 +24,43 @@ export default function Footer() {
     .filter((network) => Boolean(network.url))
 
   return (
-    <footer className="grain relative overflow-hidden bg-panel text-white">
-      {/* Fondo */}
+    <footer className="relative overflow-hidden bg-velia text-white">
+      {/* Fondo azul con contornos: el bloque oscuro emerge como una tarjeta */}
       <div aria-hidden="true" className="pointer-events-none absolute inset-0">
-        <div className="absolute inset-0 bg-[radial-gradient(60%_50%_at_15%_0%,rgba(43,107,255,0.14),transparent_65%)]" />
-        <div className="absolute inset-0 bg-dot-grid-light opacity-30 [mask-image:linear-gradient(to_bottom,black,transparent_70%)]" />
-        <div className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-white/15 to-transparent" />
+        <Contours animated className="h-full w-full text-white/[0.16]" />
       </div>
 
-      <div className="container-x relative">
-        {/* Fila superior */}
-        <div className="grid gap-12 py-16 lg:grid-cols-12 lg:gap-10 lg:py-20">
-          {/* Marca */}
-          <div className="lg:col-span-5">
+      <div className="container-x relative pb-7 pt-8">
+        {/* Tarjeta oscura principal */}
+        <div className="relative overflow-hidden rounded-[32px] border border-white/10 bg-panel px-5 pb-10 pt-12 text-white sm:rounded-[40px] sm:px-10 sm:pb-10 sm:pt-11 lg:px-14">
+          <Contours className="pointer-events-none absolute inset-0 h-full w-full text-white/[0.08]" />
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-0 bg-[radial-gradient(60%_50%_at_50%_0%,rgba(43,107,255,0.26),transparent_68%)]"
+          />
+
+          {/* Gran llamada editorial */}
+          <div className="relative flex flex-col items-center text-center">
             <a href="#inicio" aria-label="VELIA — Volver al inicio" className="inline-block">
               <VeliaLogo
                 tone="light"
-                markClassName="h-10 w-10 transition-transform duration-700 ease-smooth hover:rotate-180"
-                wordClassName="text-[1.5rem]"
+                markClassName="h-9 w-9 transition-transform duration-700 ease-smooth hover:rotate-180"
+                wordClassName="text-[1.25rem]"
               />
             </a>
-            <p className="mt-6 max-w-sm text-[1.35rem] font-bold leading-snug tracking-[-0.025em] text-white">
-              Tecnología autónoma para ciudades más limpias.
+
+            <p className="mt-7 max-w-xl font-mono text-[10.5px] font-medium uppercase leading-relaxed tracking-[0.18em] text-white/50">
+              Tecnología autónoma para ciudades más limpias
             </p>
-            <p className="mt-3 max-w-sm text-[15px] leading-relaxed text-white/50">
-              Transformamos vehículos municipales de limpieza convencionales en vehículos autónomos.
-            </p>
+
+            <h2 className="mt-5 max-w-[1060px] text-[clamp(2.15rem,5.6vw,5.2rem)] font-black uppercase leading-[0.9] tracking-[-0.05em] text-white">
+              Tecnología autónoma para{' '}
+              <span className="serif-accent text-velia-400">ciudades más limpias.</span>
+            </h2>
 
             <a
               href="#contacto"
-              className="group mt-8 inline-flex items-center gap-2.5 rounded-full border border-white/15 bg-white/[0.04] px-5 py-3 text-[14.5px] font-medium text-white transition-all duration-300 ease-smooth hover:border-velia hover:bg-velia"
+              className="group mt-8 inline-flex items-center gap-2 rounded-full bg-velia px-7 py-4 text-[12px] font-bold uppercase leading-none tracking-[0.09em] text-white shadow-[0_18px_40px_-18px_rgba(43,107,255,0.95)] transition-colors duration-300 ease-smooth hover:bg-white hover:text-ink"
             >
               Solicitar información
               <ArrowUpRight
@@ -62,119 +70,128 @@ export default function Footer() {
             </a>
           </div>
 
-          {/* Navegación */}
-          <nav aria-label="Navegación del pie" className="lg:col-span-2 lg:col-start-7">
-            <p className="font-mono text-[10px] uppercase tracking-[0.22em] text-white/35">Explorar</p>
-            <ul className="mt-4 grid grid-cols-2 gap-x-5 gap-y-0.5 sm:grid-cols-3 lg:mt-5 lg:block lg:space-y-3">
-              {navItems.map((item) => (
-                <li key={item.id}>
+          {/* Marca, navegación y contacto */}
+          <div className="relative mt-10 grid gap-10 border-t border-white/10 pt-8 lg:grid-cols-12 lg:gap-8">
+            {/* Marca */}
+            <div className="lg:col-span-4">
+              <p className="font-mono text-[10.5px] font-medium uppercase tracking-[0.16em] text-white/40">
+                VELIA · Retrofit autónomo
+              </p>
+              <p className="mt-4 max-w-sm text-[16px] leading-relaxed text-white/65">
+                Transformamos vehículos municipales de limpieza convencionales en vehículos autónomos.
+              </p>
+              <p className="mt-5 max-w-sm text-[14px] leading-relaxed text-white/45">
+                Inteligencia artificial, sensores y navegación avanzada para una nueva generación de limpieza
+                urbana.
+              </p>
+            </div>
+
+            {/* Navegación */}
+            <nav aria-label="Navegación del pie" className="lg:col-span-4">
+              <p className="font-mono text-[10.5px] font-medium uppercase tracking-[0.16em] text-white/40">
+                Explorar
+              </p>
+              <ul className="mt-4 grid grid-cols-2 gap-x-5 gap-y-1 sm:grid-cols-3 lg:mt-5 lg:grid-cols-2">
+                {navItems.map((item) => (
+                  <li key={item.id}>
+                    <a
+                      href={`#${item.id}`}
+                      className="inline-flex items-center whitespace-nowrap py-1.5 text-[14px] font-bold uppercase tracking-[0.02em] text-white/70 transition-colors duration-300 hover:text-velia-400"
+                    >
+                      {item.label}
+                    </a>
+                  </li>
+                ))}
+                <li>
                   <a
-                    href={`#${item.id}`}
-                    className="group inline-flex items-center gap-2 py-1.5 text-[15px] text-white/65 transition-colors duration-300 hover:text-white lg:py-0"
+                    href="/app.html"
+                    className="group inline-flex items-center gap-1.5 whitespace-nowrap py-1.5 text-[14px] font-bold uppercase tracking-[0.02em] text-velia-400 transition-colors duration-300 hover:text-white"
                   >
-                    <span
+                    App VELIA
+                    <span className="rounded-full border border-velia-400/30 bg-velia/15 px-1.5 py-0.5 font-mono text-[9px] font-medium tracking-[0.08em]">
+                      demo
+                    </span>
+                    <ArrowUpRight
                       aria-hidden="true"
-                      className="h-px w-0 bg-velia transition-all duration-300 ease-smooth group-hover:w-3"
+                      className="h-3.5 w-3.5 transition-transform duration-300 ease-smooth group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
                     />
-                    {item.label}
                   </a>
                 </li>
-              ))}
-              <li>
-                <a
-                  href="/app.html"
-                  className="group inline-flex items-center gap-1.5 py-1.5 text-[15px] font-medium text-velia-400 transition-colors duration-300 hover:text-white lg:py-0"
-                >
-                  App VELIA
-                  <span className="rounded border border-velia/40 px-1 py-px font-mono text-[9px] uppercase tracking-[0.12em]">
-                    demo
-                  </span>
-                  <ArrowUpRight
-                    aria-hidden="true"
-                    className="h-3.5 w-3.5 transition-transform duration-300 ease-smooth group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
-                  />
-                </a>
-              </li>
-            </ul>
-          </nav>
-
-          {/* Contacto */}
-          <div className="lg:col-span-4">
-            <p className="font-mono text-[10px] uppercase tracking-[0.22em] text-white/35">Contacto</p>
-            {channels.length > 0 ? (
-              <ul className="mt-5 space-y-4">
-                {channels.map((channel) => {
-                  const Icon = CHANNEL_ICONS[channel.key] || Mail
-                  const inner = (
-                    <>
-                      <span className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-white/10 bg-white/[0.04] text-white/70 transition-colors duration-300 group-hover:border-velia/50 group-hover:text-velia-400">
-                        <Icon className="h-4 w-4" strokeWidth={1.7} aria-hidden="true" />
-                      </span>
-                      <span className="min-w-0">
-                        <span className="block font-mono text-[10px] uppercase tracking-[0.18em] text-white/35">
-                          {channel.label}
-                        </span>
-                        <span className="mt-0.5 block break-words text-[15px] text-white/80 transition-colors duration-300 group-hover:text-white">
-                          {channel.value}
-                        </span>
-                      </span>
-                    </>
-                  )
-                  return (
-                    <li key={channel.key}>
-                      {channel.href ? (
-                        <a href={channel.href(channel.value)} className="group flex items-start gap-3.5">
-                          {inner}
-                        </a>
-                      ) : (
-                        <div className="group flex items-start gap-3.5">{inner}</div>
-                      )}
-                    </li>
-                  )
-                })}
               </ul>
-            ) : (
-              <p className="mt-5 text-[14.5px] leading-relaxed text-white/45">
-                Los datos de contacto aún no están configurados.
+            </nav>
+
+            {/* Contacto */}
+            <div className="lg:col-span-4">
+              <p className="font-mono text-[10.5px] font-medium uppercase tracking-[0.16em] text-white/40">
+                Contacto
               </p>
-            )}
-
-            {socials.length > 0 && (
-              <div className="mt-7">
-                <p className="font-mono text-[10px] uppercase tracking-[0.22em] text-white/35">Síguenos</p>
-                <ul className="mt-3 flex flex-wrap gap-2">
-                  {socials.map((network) => (
-                    <li key={network.key}>
-                      <a
-                        href={network.url}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="inline-flex items-center gap-1.5 rounded-full border border-white/12 px-3.5 py-1.5 text-[13px] text-white/70 transition-colors duration-300 hover:border-velia hover:text-white"
-                      >
-                        {network.label}
-                        <ArrowUpRight className="h-3 w-3" aria-hidden="true" />
-                      </a>
-                    </li>
-                  ))}
+              {channels.length > 0 ? (
+                <ul className="mt-5 space-y-4">
+                  {channels.map((channel) => {
+                    const Icon = CHANNEL_ICONS[channel.key] || Mail
+                    const inner = (
+                      <>
+                        <span className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-white/10 bg-white/[0.05] text-white/70 transition-colors duration-300 group-hover:border-velia-400/60 group-hover:bg-velia group-hover:text-white">
+                          <Icon className="h-4 w-4" strokeWidth={1.7} aria-hidden="true" />
+                        </span>
+                        <span className="min-w-0">
+                          <span className="block font-mono text-[10px] uppercase tracking-[0.14em] text-white/40">
+                            {channel.label}
+                          </span>
+                          <span className="mt-1 block break-words text-[15px] font-bold text-white/85 transition-colors duration-300 group-hover:text-velia-400">
+                            {channel.value}
+                          </span>
+                        </span>
+                      </>
+                    )
+                    return (
+                      <li key={channel.key}>
+                        {channel.href ? (
+                          <a href={channel.href(channel.value)} className="group flex items-start gap-3.5">
+                            {inner}
+                          </a>
+                        ) : (
+                          <div className="group flex items-start gap-3.5">{inner}</div>
+                        )}
+                      </li>
+                    )
+                  })}
                 </ul>
-              </div>
-            )}
+              ) : (
+                <p className="mt-5 text-[14.5px] leading-relaxed text-white/45">
+                  Los datos de contacto aún no están configurados.
+                </p>
+              )}
+
+              {socials.length > 0 && (
+                <div className="mt-7">
+                  <p className="font-mono text-[10.5px] font-medium uppercase tracking-[0.16em] text-white/40">
+                    Síguenos
+                  </p>
+                  <ul className="mt-3 flex flex-wrap gap-2">
+                    {socials.map((network) => (
+                      <li key={network.key}>
+                        <a
+                          href={network.url}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="inline-flex items-center gap-1.5 rounded-full border border-white/10 bg-white/[0.05] px-3.5 py-1.5 text-[13px] text-white/70 transition-colors duration-300 hover:border-velia-400/60 hover:text-white"
+                        >
+                          {network.label}
+                          <ArrowUpRight className="h-3 w-3" aria-hidden="true" />
+                        </a>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              )}
+            </div>
           </div>
         </div>
 
-        {/* Marca de agua gigante */}
-        <div aria-hidden="true" className="pointer-events-none relative select-none pt-4">
-          <div className="flex items-center justify-center gap-[0.05em] overflow-hidden text-white/[0.045]">
-            <VeliaMark className="h-[12vw] max-h-[190px] w-[12vw] max-w-[190px] shrink-0" />
-            <span className="whitespace-nowrap pr-[0.08em] text-[15.5vw] font-black leading-[0.8] tracking-[0.08em]">
-              VELIA
-            </span>
-          </div>
-        </div>
-
-        {/* Barra inferior */}
-        <div className="relative flex flex-col gap-5 border-t border-white/[0.08] py-7 md:flex-row md:items-center md:justify-between">
-          <p className="text-[13px] text-white/40">
+        {/* Barra inferior sobre el azul */}
+        <div className="relative mt-5 flex flex-col gap-5 md:flex-row md:items-center md:justify-between">
+          <p className="text-[13px] font-medium text-white">
             © {year} VELIA — Tecnología autónoma para ciudades más limpias.
           </p>
 
@@ -186,7 +203,7 @@ export default function Footer() {
                     type="button"
                     onClick={() => setLegalDoc(key)}
                     aria-haspopup="dialog"
-                    className="-my-1.5 py-1.5 text-[13px] text-white/50 underline-offset-4 transition-colors duration-300 hover:text-white hover:underline"
+                    className="-my-1.5 py-1.5 text-[12px] font-bold uppercase tracking-[0.08em] text-white underline-offset-4 transition-colors duration-300 hover:underline"
                   >
                     {doc.title}
                   </button>
@@ -197,7 +214,7 @@ export default function Footer() {
             <a
               href="#inicio"
               aria-label="Volver arriba"
-              className="group inline-flex h-10 w-10 items-center justify-center rounded-full border border-white/12 text-white/60 transition-all duration-300 ease-smooth hover:border-velia hover:bg-velia hover:text-white"
+              className="group inline-flex h-11 w-11 items-center justify-center rounded-full border border-white/40 bg-white/10 text-white transition-all duration-300 ease-smooth hover:bg-white hover:text-velia-800"
             >
               <ArrowUp
                 aria-hidden="true"
@@ -207,7 +224,7 @@ export default function Footer() {
           </div>
         </div>
 
-        <p className="relative pb-6 text-[11.5px] leading-relaxed text-white/25">
+        <p className="relative mt-5 max-w-4xl text-[12.5px] leading-relaxed text-white/85">
           Las interfaces de la Plataforma Digital VELIA mostradas en esta web son maquetas de concepto con
           datos ilustrativos. Los textos legales son plantillas pendientes de completar con los datos
           societarios.

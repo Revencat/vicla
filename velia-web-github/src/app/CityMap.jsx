@@ -248,7 +248,7 @@ export default function CityMap({
           style={{ left: `${street.pin.x}%`, top: `${street.pin.y}%` }}
         >
           <div className="flex flex-col items-center">
-            <span className="mb-1.5 whitespace-nowrap rounded-full border border-white/15 bg-[#0B0E11]/90 px-2.5 py-1 text-[11px] font-semibold text-white shadow-lg backdrop-blur">
+            <span className="mb-1.5 whitespace-nowrap rounded-full border border-white/15 bg-[#0B0E11]/95 px-2.5 py-1 text-[11px] font-semibold text-white shadow-lg">
               {street.name}
             </span>
             <span className="relative flex h-7 w-7 items-center justify-center">

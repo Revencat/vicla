@@ -1,4 +1,4 @@
-import { motion, useReducedMotion } from 'framer-motion'
+import { m, useReducedMotion } from 'framer-motion'
 
 export const EASE = [0.22, 1, 0.36, 1]
 
@@ -15,7 +15,7 @@ export function Reveal({
   ...rest
 }) {
   const reduce = useReducedMotion()
-  const MotionTag = motion[as] || motion.div
+  const MotionTag = m[as] || m.div
 
   if (reduce) {
     return (
@@ -42,7 +42,7 @@ export function Reveal({
 /** Contenedor con aparición escalonada de hijos. */
 export function Stagger({ as = 'div', children, className, stagger = 0.09, delay = 0, amount = 0.15, once = true, ...rest }) {
   const reduce = useReducedMotion()
-  const MotionTag = motion[as] || motion.div
+  const MotionTag = m[as] || m.div
 
   if (reduce) {
     return (
@@ -71,7 +71,7 @@ export function Stagger({ as = 'div', children, className, stagger = 0.09, delay
 
 export function StaggerItem({ as = 'div', children, className, y = 26, duration = 0.8, ...rest }) {
   const reduce = useReducedMotion()
-  const MotionTag = motion[as] || motion.div
+  const MotionTag = m[as] || m.div
 
   if (reduce) {
     return (

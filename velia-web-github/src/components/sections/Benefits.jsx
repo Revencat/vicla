@@ -1,16 +1,40 @@
 import { ArrowUpRight } from 'lucide-react'
 import SectionHeading from '../ui/SectionHeading.jsx'
 import { Reveal, Stagger, StaggerItem } from '../ui/Reveal.jsx'
+import LazyMount from '../ui/LazyMount.jsx'
+import Contours from '../ui/Contours.jsx'
 import CityPanorama from '../visuals/CityPanorama.jsx'
+import { VeliaMark } from '../Logo.jsx'
 import { benefits } from '../../data/content.js'
+
+/* Reserva exactamente la misma caja que CityPanorama mientras su ilustración
+   (pesada en SVG) espera fuera del viewport para montarse. */
+function CityPanoramaSkeleton() {
+  return (
+    <div
+      aria-hidden="true"
+      className="relative isolate overflow-hidden rounded-[32px] border border-white/10 bg-[#070A0E] sm:aspect-[21/9]"
+    >
+      <div className="relative aspect-[5/4] sm:absolute sm:inset-0" />
+      <div className="relative px-5 pb-5 pt-4 sm:absolute sm:bottom-6 sm:left-7 sm:right-7 sm:p-0">
+        <div className="flex flex-col gap-1 sm:flex-row sm:items-end sm:justify-between">
+          <p className="max-w-md text-[15px] font-medium leading-snug text-white sm:text-lg">
+            Recorridos autónomos. Supervisión humana. Ciudades más limpias.
+          </p>
+          <span className="hidden font-mono text-[10.5px] uppercase tracking-[0.12em] text-white/40 sm:block">
+            Servicio supervisado · Entorno autorizado
+          </span>
+        </div>
+      </div>
+    </div>
+  )
+}
 
 export default function Benefits() {
   return (
-    <section id="beneficios" className="relative overflow-hidden bg-surface py-16 sm:py-24 lg:py-40">
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-x-0 top-0 h-96 bg-blueprint opacity-70 [mask-image:radial-gradient(70%_80%_at_25%_0%,black,transparent)]"
-      />
+    <section id="beneficios" className="relative overflow-hidden bg-surface py-20 text-ink sm:py-28 lg:py-32">
+      <Contours className="pointer-events-none absolute -left-48 top-10 hidden h-[860px] w-[860px] text-ink/[0.06] lg:block" />
+
       <div className="container-x relative">
         <div className="flex flex-col gap-8 lg:flex-row lg:items-end lg:justify-between">
           <SectionHeading
@@ -20,58 +44,49 @@ export default function Benefits() {
               <>
                 Todo lo que gana tu ciudad
                 <br />
-                <span className="text-graphite/45">al modernizar su flota.</span>
+                <span className="serif-accent text-velia-600">al modernizar su flota.</span>
               </>
             }
           />
           <Reveal delay={0.15} className="max-w-md lg:pb-2">
-            <p className="text-[17px] leading-relaxed text-graphite/70">
+            <p className="text-[17px] leading-[1.6] text-graphite sm:text-[18.5px]">
               Cuatro beneficios directos de transformar los vehículos que ya trabajan en la ciudad en lugar de
               sustituirlos por otros nuevos.
             </p>
           </Reveal>
         </div>
 
-        {/* Registro de beneficios: marco único con celdas separadas por líneas finas */}
-        <Stagger className="mt-14 lg:mt-16" stagger={0.09}>
-          <div className="overflow-hidden rounded-[28px] border border-ink/[0.08] bg-ink/[0.08] shadow-[0_30px_70px_-55px_rgba(16,17,20,0.4)] sm:rounded-[34px]">
-            <div className="grid gap-px sm:grid-cols-2 lg:grid-cols-4">
-              {benefits.map((benefit) => (
-                <StaggerItem
-                  key={benefit.index}
-                  className="group relative flex h-full flex-col bg-surface p-7 transition-colors duration-500 hover:bg-mist/45 sm:p-8"
-                >
-                  <span className="flex items-center justify-between">
-                    <span className="font-mono text-[10px] uppercase tracking-[0.22em] text-graphite/45">
-                      Beneficio {benefit.index}
-                    </span>
-                    <ArrowUpRight
-                      aria-hidden="true"
-                      className="h-4 w-4 text-ink/20 transition-all duration-300 ease-smooth group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-velia-600"
-                    />
-                  </span>
-                  <span
-                    aria-hidden="true"
-                    className="text-stroke-soft mt-7 font-sans text-[3.5rem] font-black leading-none tracking-[-0.06em] text-transparent transition-colors duration-500 group-hover:text-velia group-hover:[-webkit-text-stroke:1.5px_#2B6BFF]"
-                  >
+        {/* Beneficios */}
+        <Stagger className="mt-14 grid gap-4 sm:grid-cols-2 lg:mt-16 lg:grid-cols-4" stagger={0.09}>
+          {benefits.map((benefit) => (
+            <StaggerItem key={benefit.index} className="h-full">
+              <article className="group relative flex h-full flex-col overflow-hidden rounded-[26px] border border-ink/15 bg-surface p-7 transition-all duration-500 ease-smooth hover:-translate-y-1 hover:border-velia hover:bg-velia hover:text-white sm:p-8">
+                <VeliaMark className="pointer-events-none absolute -bottom-10 -right-10 h-40 w-40 text-ink/[0.05] transition-colors duration-500 group-hover:text-white/15" />
+
+                <span className="relative flex items-start justify-between gap-3">
+                  <span className="font-serif text-[2.6rem] italic leading-[0.75] text-velia-600 transition-colors duration-500 group-hover:text-white">
                     {benefit.index}
                   </span>
-                  <span
-                    aria-hidden="true"
-                    className="mt-6 h-[3px] w-8 rounded-full bg-velia transition-all duration-500 ease-smooth group-hover:w-14"
-                  />
-                  <h3 className="mt-5 text-[1.2rem] font-bold leading-snug tracking-[-0.025em] text-ink">
-                    {benefit.title}
-                  </h3>
-                  <p className="mt-3 text-[15px] leading-relaxed text-graphite/70">{benefit.description}</p>
-                </StaggerItem>
-              ))}
-            </div>
-          </div>
+                  <span className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-ink/15 text-ink transition-colors duration-500 group-hover:border-white/40 group-hover:bg-white group-hover:text-velia-600">
+                    <ArrowUpRight aria-hidden="true" className="h-4 w-4" />
+                  </span>
+                </span>
+
+                <h3 className="relative mt-9 text-[20px] font-black uppercase leading-[1.05] tracking-[-0.025em] text-ink transition-colors duration-500 group-hover:text-white">
+                  {benefit.title}
+                </h3>
+                <p className="relative mt-3 text-[15.5px] leading-relaxed text-graphite/85 transition-colors duration-500 group-hover:text-white/80">
+                  {benefit.description}
+                </p>
+              </article>
+            </StaggerItem>
+          ))}
         </Stagger>
 
         <Reveal y={44} className="mt-6 lg:mt-8">
-          <CityPanorama />
+          <LazyMount fallback={<CityPanoramaSkeleton />}>
+            <CityPanorama />
+          </LazyMount>
         </Reveal>
       </div>
     </section>

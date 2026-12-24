@@ -16,7 +16,7 @@ export default {
           DEFAULT: '#2B6BFF',
           50: '#EEF4FF',
           100: '#DBE8FF',
-          400: '#6EA8FF',
+          400: '#7FB0FF',
           500: '#2B6BFF',
           600: 'rgb(var(--c-velia-600) / <alpha-value>)',
           700: 'rgb(var(--c-velia-700) / <alpha-value>)',
@@ -25,19 +25,20 @@ export default {
       },
       fontFamily: {
         sans: ['Satoshi', 'ui-sans-serif', 'system-ui', '-apple-system', 'Segoe UI', 'Roboto', 'Helvetica Neue', 'Arial', 'sans-serif'],
+        serif: ['"Instrument Serif"', 'Georgia', 'Cambria', '"Times New Roman"', 'serif'],
         mono: ['"IBM Plex Mono"', 'ui-monospace', 'SFMono-Regular', 'Menlo', 'Consolas', 'monospace'],
       },
       maxWidth: {
-        shell: '1360px',
+        shell: '1320px',
       },
       transitionTimingFunction: {
         smooth: 'cubic-bezier(0.22, 1, 0.36, 1)',
       },
       boxShadow: {
-        card: '0 1px 2px rgba(16,17,20,0.04), 0 12px 32px -12px rgba(16,17,20,0.12)',
-        'card-hover': '0 2px 4px rgba(16,17,20,0.05), 0 28px 60px -20px rgba(16,17,20,0.22)',
+        card: '0 1px 2px rgba(0,0,0,0.03), 0 12px 30px -18px rgba(0,0,0,0.14)',
+        'card-hover': '0 2px 4px rgba(0,0,0,0.04), 0 22px 46px -24px rgba(0,0,0,0.18)',
         glow: '0 0 0 1px rgba(43,107,255,0.35), 0 12px 40px -8px rgba(43,107,255,0.45)',
-        device: '0 50px 100px -30px rgba(16,17,20,0.45), 0 30px 60px -30px rgba(16,17,20,0.35)',
+        device: '0 40px 80px -30px rgba(0,0,0,0.4), 0 20px 40px -24px rgba(0,0,0,0.25)',
       },
       keyframes: {
         'scan-x': {

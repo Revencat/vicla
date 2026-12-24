@@ -9,14 +9,14 @@ export default function LegalModal({ doc, onClose }) {
     <Modal open={Boolean(content)} onClose={onClose} labelledBy="legal-modal-title" size="max-w-3xl">
       {content && (
         <article>
-          <p className="eyebrow pr-14 text-graphite/55">
+          <p className="eyebrow pr-14 text-graphite">
             <span className="eyebrow-dot" aria-hidden="true" />
             Información legal
           </p>
           <h2 id="legal-modal-title" className="mt-4 pr-10 text-3xl font-bold tracking-[-0.03em] text-ink sm:text-4xl">
             {content.title}
           </h2>
-          <p className="mt-2 font-mono text-[11px] uppercase tracking-[0.16em] text-graphite/45">{content.updated}</p>
+          <p className="mt-2 text-[13px] text-graphite/55">{content.updated}</p>
           <p className="mt-6 rounded-2xl border border-amber-500/20 bg-amber-50 px-4 py-3 text-[14px] leading-relaxed text-amber-900/80">
             {content.intro}
           </p>

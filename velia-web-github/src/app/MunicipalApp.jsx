@@ -582,14 +582,10 @@ export default function MunicipalApp({ reports, setReportStatus, resetDemo, stor
   return (
     <div className="mx-auto w-full max-w-[1400px] px-4 pb-16 pt-4 sm:px-6 sm:pt-6 lg:px-8">
       {/* Cabecera del panel */}
-      <div className="grain relative overflow-hidden rounded-[26px] bg-panel p-5 text-white shadow-[0_30px_60px_-36px_rgba(16,17,20,0.6)] sm:p-6">
+      <div className="relative overflow-hidden rounded-[28px] bg-panel p-5 text-white shadow-[0_30px_60px_-36px_rgba(16,17,20,0.6)] sm:p-6">
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-0 bg-[radial-gradient(70%_120%_at_85%_0%,rgba(43,107,255,0.28),transparent_60%)]"
-        />
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-0 bg-blueprint-light opacity-50 [mask-image:linear-gradient(to_right,transparent,black_60%)]"
+          className="pointer-events-none absolute inset-0 bg-[radial-gradient(70%_120%_at_85%_0%,rgba(43,107,255,0.24),transparent_60%)]"
         />
         <div className="relative flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
           <div>

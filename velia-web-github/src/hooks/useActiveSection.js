@@ -16,14 +16,23 @@ export function useActiveSection(ids) {
     if (!navIds.length || typeof window === 'undefined') return undefined
 
     let frame = 0
+    // Las secciones no cambian durante la visita: se ordenan una sola vez y se
+    // reutilizan en cada fotograma de scroll (menos consultas al DOM).
+    let ordered = null
 
-    const measure = () => {
-      const sections = navIds
+    const getSections = () => {
+      if (ordered && ordered.every((el) => el.isConnected)) return ordered
+      ordered = navIds
         .map((id) => document.getElementById(id))
         .filter(Boolean)
         .sort((a, b) =>
           a.compareDocumentPosition(b) & Node.DOCUMENT_POSITION_FOLLOWING ? -1 : 1,
         )
+      return ordered
+    }
+
+    const measure = () => {
+      const sections = getSections()
       if (!sections.length) return
 
       const doc = document.documentElement

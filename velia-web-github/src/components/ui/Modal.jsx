@@ -1,5 +1,5 @@
 import { useEffect, useRef } from 'react'
-import { AnimatePresence, motion, useReducedMotion } from 'framer-motion'
+import { AnimatePresence, m, useReducedMotion } from 'framer-motion'
 import { X } from 'lucide-react'
 import { EASE } from './Reveal.jsx'
 
@@ -70,8 +70,8 @@ export default function Modal({ open, onClose, children, labelledBy, size = 'max
     <AnimatePresence>
       {open && (
         <div className="fixed inset-0 z-[95] flex items-end justify-center sm:items-center sm:p-6">
-          <motion.div
-            className="absolute inset-0 bg-black/70 backdrop-blur-md"
+          <m.div
+            className="absolute inset-0 bg-black/60"
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
@@ -79,13 +79,13 @@ export default function Modal({ open, onClose, children, labelledBy, size = 'max
             onClick={onClose}
             aria-hidden="true"
           />
-          <motion.div
+          <m.div
             ref={panelRef}
             role="dialog"
             aria-modal="true"
             aria-labelledby={labelledBy}
             tabIndex={-1}
-            className={`relative z-10 max-h-[92svh] w-full overflow-y-auto rounded-t-[28px] p-6 shadow-2xl outline-none sm:rounded-[32px] sm:p-10 ${size} ${
+            className={`relative z-10 max-h-[92svh] w-full overflow-y-auto rounded-t-[28px] p-6 shadow-2xl outline-none sm:rounded-[28px] sm:p-10 ${size} ${
               light ? 'bg-surface text-ink' : 'bg-[#15171A] text-white'
             }`}
             initial={reduce ? { opacity: 0 } : { opacity: 0, y: 48, scale: 0.98 }}
@@ -98,13 +98,13 @@ export default function Modal({ open, onClose, children, labelledBy, size = 'max
               onClick={onClose}
               aria-label="Cerrar ventana"
               className={`absolute right-4 top-4 inline-flex h-11 w-11 items-center justify-center rounded-full transition-colors duration-200 sm:right-6 sm:top-6 ${
-                light ? 'bg-mist text-ink hover:bg-panel hover:text-white' : 'bg-white/10 text-white hover:bg-white hover:text-ink'
+                light ? 'bg-ink/[0.05] text-ink hover:bg-ink/10' : 'bg-white/10 text-white hover:bg-white/20'
               }`}
             >
               <X className="h-5 w-5" aria-hidden="true" />
             </button>
             {children}
-          </motion.div>
+          </m.div>
         </div>
       )}
     </AnimatePresence>

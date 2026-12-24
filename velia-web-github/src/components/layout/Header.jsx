@@ -1,10 +1,10 @@
 import { useEffect, useMemo, useState } from 'react'
-import { AnimatePresence, motion } from 'framer-motion'
-import { ArrowUpRight, Box, Moon, Square, Sun } from 'lucide-react'
-import { VeliaLogo } from '../Logo.jsx'
+import { AnimatePresence, m } from 'framer-motion'
+import { ArrowUpRight, Moon, Sun } from 'lucide-react'
+import { VeliaMark } from '../Logo.jsx'
+import Contours from '../ui/Contours.jsx'
 import { EASE } from '../ui/Reveal.jsx'
 import { useActiveSection } from '../../hooks/useActiveSection.js'
-import { setVehicleModel, useVehicleModel } from '../../hooks/useVehicleModel.js'
 import { navItems } from '../../data/content.js'
 import { site } from '../../config/site.js'
 
@@ -15,52 +15,10 @@ function readTheme() {
   return document.documentElement.classList.contains('dark') ? 'dark' : 'light'
 }
 
-/* Control segmentado 2D / 3D reutilizable (cabecera de escritorio y menú móvil) */
-function ModelSwitch({ model, tone, className = '' }) {
-  const light = tone === 'light' // sobre fondo oscuro (hero transparente)
-  const options = [
-    { id: '2d', label: '2D', Icon: Square, hint: 'Ilustración vectorial en alzado' },
-    { id: '3d', label: '3D', Icon: Box, hint: 'Concepto isométrico tridimensional' },
-  ]
-  return (
-    <div
-      role="group"
-      aria-label="Modelo del vehículo"
-      className={`inline-flex h-11 items-center rounded-full border p-1 transition-colors duration-300 ${
-        light ? 'border-white/20 bg-white/10 backdrop-blur-md' : 'border-ink/10 bg-ink/[0.04]'
-      } ${className}`}
-    >
-      {options.map(({ id, label, Icon, hint }) => {
-        const selected = model === id
-        return (
-          <button
-            key={id}
-            type="button"
-            title={hint}
-            aria-pressed={selected}
-            onClick={() => setVehicleModel(id)}
-            className={`inline-flex h-full items-center gap-1.5 rounded-full px-2.5 text-[12px] font-medium leading-none transition-all duration-300 2xl:px-3 2xl:text-[12.5px] ${
-              selected
-                ? 'bg-velia text-white shadow-[0_6px_18px_-8px_rgba(43,107,255,0.9)]'
-                : light
-                  ? 'text-white/70 hover:bg-white/10 hover:text-white'
-                  : 'text-graphite/70 hover:bg-ink/[0.06] hover:text-ink'
-            }`}
-          >
-            <Icon aria-hidden="true" className="h-3.5 w-3.5" strokeWidth={2.2} />
-            {label}
-          </button>
-        )
-      })}
-    </div>
-  )
-}
-
 export default function Header({ ready = true }) {
   const [scrolled, setScrolled] = useState(false)
   const [open, setOpen] = useState(false)
   const [theme, setTheme] = useState(readTheme)
-  const vehicleModel = useVehicleModel()
   const ids = useMemo(() => navItems.map((item) => item.id), [])
   const active = useActiveSection(ids)
 
@@ -71,7 +29,7 @@ export default function Header({ ready = true }) {
     root.classList.toggle('dark', dark)
     root.style.colorScheme = dark ? 'dark' : 'light'
     const meta = document.querySelector('meta[name="theme-color"]')
-    if (meta) meta.setAttribute('content', dark ? '#13161c' : '#101114')
+    if (meta) meta.setAttribute('content', dark ? '#0B0C0F' : '#F3F1EA')
   }, [theme])
 
   const toggleTheme = () => {
@@ -99,7 +57,7 @@ export default function Header({ ready = true }) {
     return () => mq.removeEventListener('change', onChange)
   }, [])
 
-  // Cabecera transparente al inicio → fondo translúcido con blur al desplazarse
+  // Las píldoras flotantes ganan opacidad y sombra al desplazarse
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 24)
     onScroll()
@@ -132,42 +90,45 @@ export default function Header({ ready = true }) {
     }
   }, [open])
 
+  // Sin `backdrop-filter`: la superficie es casi opaca (95 %) y así se evita
+  // repintar el desenfoque de toda la página en cada fotograma de scroll.
   const solid = scrolled || open
+  const pillSurface = solid
+    ? 'border-ink/10 bg-surface/95 shadow-[0_14px_34px_-18px_rgba(0,0,0,0.45)]'
+    : 'border-ink/10 bg-surface/90 shadow-[0_10px_28px_-18px_rgba(0,0,0,0.35)]'
 
   return (
     <>
-      <motion.header
-        initial={{ y: -28, opacity: 0 }}
-        animate={ready ? { y: 0, opacity: 1 } : { y: -28, opacity: 0 }}
-        transition={{ duration: 0.8, ease: EASE, delay: 0.05 }}
-        className={`fixed inset-x-0 top-0 z-[80] transition-[background-color,border-color,box-shadow,backdrop-filter] duration-500 ease-smooth ${
-          solid
-            ? 'border-b border-ink/[0.07] bg-surface/80 shadow-[0_10px_40px_-24px_rgba(16,17,20,0.35)] backdrop-blur-xl backdrop-saturate-150'
-            : 'border-b border-transparent bg-gradient-to-b from-black/55 via-black/20 to-transparent'
-        }`}
+      <m.header
+        initial={{ y: -16, opacity: 0 }}
+        animate={ready ? { y: 0, opacity: 1 } : { y: -16, opacity: 0 }}
+        transition={{ duration: 0.7, ease: EASE, delay: 0.05 }}
+        className="pointer-events-none fixed inset-x-0 top-0 z-[80]"
       >
         <div
-          className={`container-x flex items-center justify-between gap-3 transition-[height] duration-500 ease-smooth xl:px-8 2xl:px-12 ${
-            solid ? 'h-[68px]' : 'h-[80px] lg:h-[92px]'
+          className={`container-x flex items-center justify-between gap-2 transition-[padding] duration-500 ease-smooth sm:gap-3 ${
+            solid ? 'pt-3' : 'pt-4 lg:pt-5'
           }`}
         >
-          {/* Marca */}
+          {/* Píldora de marca (siempre azul, como el botón fijo de referencia) */}
           <a
             href="#inicio"
             aria-label="VELIA — Ir al inicio"
-            className="group relative z-10 -ml-1 rounded-lg px-1 py-1.5"
             onClick={() => setOpen(false)}
+            className="group pointer-events-auto relative z-10 inline-flex shrink-0 items-center gap-2 rounded-full bg-velia py-1.5 pl-1.5 pr-4 text-white shadow-[0_12px_30px_-12px_rgba(43,107,255,0.9)] transition-transform duration-300 ease-smooth hover:scale-[1.02] active:scale-[0.98]"
           >
-            <VeliaLogo
-              tone={solid ? 'dark' : 'light'}
-              markClassName="h-8 w-8 transition-transform duration-500 ease-smooth group-hover:rotate-[72deg] sm:h-9 sm:w-9"
-              wordClassName="text-[1.25rem] sm:text-[1.35rem]"
-            />
+            <span className="flex h-8 w-8 items-center justify-center rounded-full bg-white/15">
+              <VeliaMark className="h-[22px] w-[22px] transition-transform duration-700 ease-smooth group-hover:rotate-[72deg]" />
+            </span>
+            <span className="font-sans text-[14px] font-black leading-none tracking-[0.18em]">VELIA</span>
           </a>
 
-          {/* Navegación de escritorio */}
-          <nav aria-label="Navegación principal" className="hidden xl:block">
-            <ul className="flex items-center">
+          {/* Navegación de escritorio: píldora flotante centrada */}
+          <nav
+            aria-label="Navegación principal"
+            className={`pointer-events-auto hidden rounded-full border p-1.5 transition-colors duration-500 xl:block ${pillSurface}`}
+          >
+            <ul className="flex items-center gap-0.5">
               {navItems.map((item) => {
                 const isActive = active === item.id
                 return (
@@ -175,23 +136,13 @@ export default function Header({ ready = true }) {
                     <a
                       href={`#${item.id}`}
                       aria-current={isActive ? 'location' : undefined}
-                      className={`group relative block whitespace-nowrap px-2.5 py-2 text-[14px] font-medium transition-colors duration-300 2xl:px-3.5 2xl:text-[14.5px] ${
-                        solid
-                          ? isActive
-                            ? 'text-ink'
-                            : 'text-graphite/75 hover:text-ink'
-                          : isActive
-                            ? 'text-white'
-                            : 'text-white/75 hover:text-white'
+                      className={`block whitespace-nowrap rounded-full px-3 py-2 text-[11px] font-bold uppercase leading-none tracking-[0.06em] transition-colors duration-300 2xl:px-4 2xl:text-[11.5px] ${
+                        isActive
+                          ? 'bg-ink text-surface'
+                          : 'text-ink/65 hover:bg-ink/[0.06] hover:text-ink'
                       }`}
                     >
                       {item.label}
-                      <span
-                        aria-hidden="true"
-                        className={`absolute inset-x-2.5 -bottom-0.5 h-[2px] origin-left rounded-full bg-velia transition-transform duration-300 ease-smooth 2xl:inset-x-3.5 ${
-                          isActive ? 'scale-x-100' : 'scale-x-0 group-hover:scale-x-100'
-                        }`}
-                      />
                     </a>
                   </li>
                 )
@@ -200,25 +151,14 @@ export default function Header({ ready = true }) {
           </nav>
 
           {/* Acciones */}
-          <div className="flex items-center gap-2 sm:gap-2.5">
-            {/* Selector de modelo del vehículo: 2D / 3D */}
-            <ModelSwitch
-              model={vehicleModel}
-              tone={solid ? 'dark' : 'light'}
-              className="hidden sm:inline-flex"
-            />
-
+          <div className="pointer-events-auto relative z-10 flex items-center gap-2">
             {/* Botón alternar tema claro / oscuro */}
             <button
               type="button"
               onClick={toggleTheme}
               aria-label={theme === 'dark' ? 'Cambiar a modo claro' : 'Cambiar a modo oscuro'}
               title={theme === 'dark' ? 'Modo claro' : 'Modo oscuro'}
-              className={`relative inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-full border transition-colors duration-300 ${
-                solid
-                  ? 'border-ink/10 bg-surface text-ink hover:bg-mist'
-                  : 'border-white/20 bg-white/10 text-white backdrop-blur-md hover:bg-white/20'
-              }`}
+              className={`relative inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-full border text-ink transition-colors duration-300 hover:bg-ink hover:text-surface ${pillSurface}`}
             >
               <span className="relative block h-4 w-4" aria-hidden="true">
                 <Sun
@@ -238,21 +178,19 @@ export default function Header({ ready = true }) {
 
             <a
               href="#contacto"
-              className="group hidden items-center gap-2 rounded-full bg-velia px-4 py-3 text-[13.5px] font-medium leading-none text-white shadow-[0_10px_30px_-12px_rgba(43,107,255,0.8)] transition-all duration-300 ease-smooth hover:bg-velia-800 hover:shadow-[0_14px_34px_-12px_rgba(43,107,255,0.9)] active:scale-[0.97] 2xl:px-5 2xl:text-sm md:inline-flex"
+              className="group hidden items-center gap-1.5 rounded-full bg-velia px-5 py-3.5 text-[11.5px] font-bold uppercase leading-none tracking-[0.08em] text-white shadow-[0_12px_30px_-14px_rgba(43,107,255,0.9)] transition-all duration-300 ease-smooth hover:bg-velia-800 active:scale-[0.98] md:inline-flex"
             >
               Solicitar información
               <ArrowUpRight
                 aria-hidden="true"
-                className="h-4 w-4 transition-transform duration-300 ease-smooth group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                className="h-3.5 w-3.5 transition-transform duration-300 ease-smooth group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
               />
             </a>
 
-            {/* Botón de menú móvil */}
+            {/* Botón de menú móvil: cuadrado redondeado */}
             <button
               type="button"
-              className={`relative inline-flex h-11 w-11 items-center justify-center rounded-full border transition-colors duration-300 xl:hidden ${
-                solid ? 'border-ink/10 bg-surface text-ink hover:bg-mist' : 'border-white/20 bg-white/10 text-white backdrop-blur-md hover:bg-white/20'
-              }`}
+              className={`relative inline-flex h-11 w-11 items-center justify-center rounded-[14px] border text-ink transition-colors duration-300 hover:bg-ink hover:text-surface xl:hidden ${pillSurface}`}
               aria-expanded={open}
               aria-controls="menu-movil"
               aria-label={open ? 'Cerrar menú' : 'Abrir menú'}
@@ -260,12 +198,12 @@ export default function Header({ ready = true }) {
             >
               <span className="relative block h-4 w-5" aria-hidden="true">
                 <span
-                  className={`absolute left-0 top-0.5 h-[1.8px] w-5 rounded-full bg-current transition-all duration-300 ease-smooth ${
+                  className={`absolute left-0 top-0.5 h-[1.5px] w-5 rounded-full bg-current transition-all duration-300 ease-smooth ${
                     open ? 'top-1/2 -translate-y-1/2 rotate-45' : ''
                   }`}
                 />
                 <span
-                  className={`absolute bottom-0.5 left-0 h-[1.8px] w-5 rounded-full bg-current transition-all duration-300 ease-smooth ${
+                  className={`absolute bottom-0.5 left-0 h-[1.5px] w-5 rounded-full bg-current transition-all duration-300 ease-smooth ${
                     open ? 'bottom-auto top-1/2 -translate-y-1/2 -rotate-45' : ''
                   }`}
                 />
@@ -273,81 +211,81 @@ export default function Header({ ready = true }) {
             </button>
           </div>
         </div>
-      </motion.header>
+      </m.header>
 
       {/* Menú móvil a pantalla completa */}
       <AnimatePresence>
         {open && (
-          <motion.div
+          <m.div
             id="menu-movil"
             key="menu-movil"
-            className="fixed inset-0 z-[75] flex flex-col overflow-y-auto overscroll-contain bg-surface xl:hidden"
+            className="fixed inset-0 z-[75] flex flex-col overflow-y-auto overscroll-contain bg-surface text-ink xl:hidden"
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             transition={{ duration: 0.3, ease: EASE }}
           >
-            <div className="pointer-events-none absolute inset-0 bg-dot-grid opacity-[0.35] [mask-image:linear-gradient(to_bottom,transparent,black_35%,black_70%,transparent)]" />
-            <div className="pointer-events-none absolute -right-24 top-24 h-72 w-72 rounded-full bg-velia/15 blur-3xl" />
-
-            <nav aria-label="Navegación móvil" className="container-x relative flex flex-1 flex-col pb-6 pt-24">
-              <motion.ul
+            <Contours className="pointer-events-none absolute inset-0 h-full w-full text-ink/[0.07]" />
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute inset-0 bg-[radial-gradient(70%_45%_at_85%_0%,rgba(43,107,255,0.14),transparent_65%)]"
+            />
+            <nav aria-label="Navegación móvil" className="container-x relative flex flex-1 flex-col pb-8 pt-24">
+              <m.ul
                 initial="hidden"
                 animate="show"
-                variants={{ hidden: {}, show: { transition: { staggerChildren: 0.055, delayChildren: 0.08 } } }}
-                className="flex flex-col"
+                variants={{ hidden: {}, show: { transition: { staggerChildren: 0.045, delayChildren: 0.06 } } }}
+                className="flex flex-col border-t border-ink/10"
               >
-                {navItems.map((item, i) => {
+                {navItems.map((item, index) => {
                   const isActive = active === item.id
                   return (
-                    <motion.li
+                    <m.li
                       key={item.id}
                       variants={{
-                        hidden: { opacity: 0, y: 26 },
-                        show: { opacity: 1, y: 0, transition: { duration: 0.55, ease: EASE } },
+                        hidden: { opacity: 0, y: 18 },
+                        show: { opacity: 1, y: 0, transition: { duration: 0.5, ease: EASE } },
                       }}
-                      className="border-b border-ink/[0.08]"
+                      className="border-b border-ink/10"
                     >
                       <a
                         href={`#${item.id}`}
                         onClick={() => setOpen(false)}
                         aria-current={isActive ? 'location' : undefined}
-                        className="flex items-center justify-between gap-3 py-3.5"
+                        className="group flex items-baseline justify-between gap-4 py-3.5"
                       >
-                        <span className="flex items-baseline gap-4">
-                          <span className="font-mono text-[11px] tracking-[0.18em] text-graphite/40">
-                            0{i + 1}
+                        <span className="flex items-baseline gap-3">
+                          <span
+                            className={`font-mono text-[10px] font-medium tracking-[0.16em] ${
+                              isActive ? 'text-velia-600' : 'text-graphite/60'
+                            }`}
+                          >
+                            0{index + 1}
                           </span>
                           <span
-                            className={`text-[1.45rem] font-bold tracking-[-0.03em] sm:text-[1.75rem] ${
-                              isActive ? 'text-ink' : 'text-ink/70'
+                            className={`text-[clamp(1.85rem,8vw,2.5rem)] font-black uppercase leading-[0.95] tracking-[-0.04em] transition-colors ${
+                              isActive ? 'text-velia-600' : 'text-ink group-hover:text-velia-600'
                             }`}
                           >
                             {item.label}
                           </span>
                         </span>
-                        <span
+                        <ArrowUpRight
                           aria-hidden="true"
-                          className={`h-2 w-2 rounded-full transition-colors ${isActive ? 'bg-velia' : 'bg-ink/10'}`}
+                          className="h-5 w-5 shrink-0 text-graphite/50 transition-all duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-velia-600"
                         />
                       </a>
-                    </motion.li>
+                    </m.li>
                   )
                 })}
-              </motion.ul>
+              </m.ul>
 
-              <motion.div
-                initial={{ opacity: 0, y: 20 }}
+              <m.div
+                initial={{ opacity: 0, y: 16 }}
                 animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.55, ease: EASE, delay: 0.42 }}
-                className="mt-auto pt-6"
+                transition={{ duration: 0.5, ease: EASE, delay: 0.32 }}
+                className="mt-auto pt-8"
               >
-                <div className="mb-5 flex items-center justify-between gap-4 sm:hidden">
-                  <span className="font-mono text-[11px] uppercase tracking-[0.18em] text-graphite/60">
-                    Vista del vehículo
-                  </span>
-                  <ModelSwitch model={vehicleModel} tone="dark" />
-                </div>
                 <a
                   href="#contacto"
                   onClick={() => setOpen(false)}
@@ -359,18 +297,18 @@ export default function Header({ ready = true }) {
                     className="h-[18px] w-[18px] transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
                   />
                 </a>
-                <p className="mt-5 text-sm text-graphite/60">{site.slogan}</p>
+                <p className="mt-5 text-[14px] leading-relaxed text-graphite">{site.slogan}</p>
                 {site.contact.email && (
                   <a
                     href={`mailto:${site.contact.email}`}
-                    className="mt-1 inline-block text-sm font-medium text-ink underline decoration-velia decoration-2 underline-offset-4"
+                    className="mt-1 inline-block text-[14px] font-semibold text-velia-700 underline decoration-velia/50 underline-offset-4"
                   >
                     {site.contact.email}
                   </a>
                 )}
-              </motion.div>
+              </m.div>
             </nav>
-          </motion.div>
+          </m.div>
         )}
       </AnimatePresence>
     </>

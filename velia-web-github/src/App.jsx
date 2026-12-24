@@ -1,7 +1,8 @@
-import { useEffect, useState } from 'react'
-import { useReducedMotion } from 'framer-motion'
-import Preloader from './components/ui/Preloader.jsx'
+import { useCallback, useEffect, useState } from 'react'
+import { LazyMotion, domAnimation } from 'framer-motion'
+import IntroSequence from './components/ui/IntroSequence.jsx'
 import ScrollProgress from './components/ui/ScrollProgress.jsx'
+import ManifestoReel from './components/ui/ManifestoReel.jsx'
 import Header from './components/layout/Header.jsx'
 import Footer from './components/layout/Footer.jsx'
 import Hero from './components/sections/Hero.jsx'
@@ -15,52 +16,55 @@ import Audience from './components/sections/Audience.jsx'
 import Contact from './components/sections/Contact.jsx'
 
 export default function App() {
-  const reduce = useReducedMotion()
-  const [loading, setLoading] = useState(true)
+  // `introMounted` mantiene la apertura cinemática en pantalla; `ready` dispara
+  // las animaciones de portada y cabecera en cuanto el telón empieza a subir.
+  const [introMounted, setIntroMounted] = useState(true)
+  const [ready, setReady] = useState(false)
 
-  // Pantalla de carga: tiempo mínimo + fuentes listas, con límite de seguridad
-  useEffect(() => {
-    let cancelled = false
-    const minimum = new Promise((resolve) => setTimeout(resolve, reduce ? 250 : 1500))
-    const fonts = document.fonts?.ready ?? Promise.resolve()
-    Promise.all([minimum, fonts]).then(() => {
-      if (!cancelled) setLoading(false)
-    })
-    const failsafe = setTimeout(() => {
-      if (!cancelled) setLoading(false)
-    }, 4000)
-    return () => {
-      cancelled = true
-      clearTimeout(failsafe)
-    }
-  }, [reduce])
+  const handleReveal = useCallback(() => setReady(true), [])
+  const handleDone = useCallback(() => {
+    setReady(true)
+    setIntroMounted(false)
+  }, [])
 
-  // Bloquea el scroll mientras se muestra la pantalla de carga
+  // Failsafe: si algo fallase dentro de la secuencia, la web queda accesible.
   useEffect(() => {
-    document.body.style.overflow = loading ? 'hidden' : ''
+    const failsafe = window.setTimeout(() => {
+      setReady(true)
+      setIntroMounted(false)
+    }, 4500)
+    return () => window.clearTimeout(failsafe)
+  }, [])
+
+  // Bloquea el scroll mientras se muestra la apertura.
+  useEffect(() => {
+    document.body.style.overflow = introMounted ? 'hidden' : ''
     return () => {
       document.body.style.overflow = ''
     }
-  }, [loading])
+  }, [introMounted])
 
   return (
-    <>
-      <Preloader show={loading} />
+    // `LazyMotion` + `m` cargan solo las funciones de animación que usa la web
+    // (animaciones, variantes, gestos y salidas), reduciendo el peso de entrada.
+    <LazyMotion features={domAnimation} strict>
+      {introMounted && <IntroSequence onReveal={handleReveal} onDone={handleDone} />}
 
       <a
         href="#contenido"
-        className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[120] focus:rounded-full focus:bg-velia focus:px-5 focus:py-3 focus:text-sm focus:font-medium focus:text-white focus:shadow-lg"
+        className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[120] focus:rounded-full focus:bg-velia focus:px-5 focus:py-3 focus:text-[13px] focus:font-bold focus:uppercase focus:tracking-[0.06em] focus:text-white focus:shadow-lg"
       >
         Saltar al contenido principal
       </a>
 
       <ScrollProgress />
-      <Header ready={!loading} />
+      <Header ready={ready} />
 
       <main id="contenido">
-        <Hero ready={!loading} />
+        <Hero ready={ready} />
         <Vision />
         <Technology />
+        <ManifestoReel />
         <Transformation />
         <Solutions />
         <Platform />
@@ -70,6 +74,6 @@ export default function App() {
       </main>
 
       <Footer />
-    </>
+    </LazyMotion>
   )
 }
